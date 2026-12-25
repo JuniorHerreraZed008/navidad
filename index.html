@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Navidad | ING Jr</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="arbol" aria-label="Árbol de Navidad formado con palabras"></canvas>
+  <div id="renos" aria-hidden="true"></div>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <header id="cabecera">
+    <h1>Feliz Navidad</h1>
+    <p id="frase">Que la paz llene tu hogar</p>
+  </header>
+
+  <footer id="pie">
+    <div id="parqueo"></div>
+    <p class="firma">Atte. ING Jr</p>
+    <div class="controles">
+      <button id="btnPlay" type="button">▶ Música</button>
+      <button id="btnMenos" type="button" aria-label="Bajar volumen">🔉 −</button>
+      <span id="volumen" aria-live="polite">70%</span>
+      <button id="btnMas" type="button" aria-label="Subir volumen">🔊 +</button>
+    </div>
+  </footer>
+
+  <audio id="musica" src="musica/musica.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>

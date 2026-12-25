@@ -1,0 +1,37 @@
+:root{--noche:#030b14;--pino:#22d66b;--oro:#ffd66b;--rojo:#e8364f;--nieve:#f2f8ff}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 100%,#0d2a3f,var(--noche) 70%);color:var(--nieve);font-family:Georgia,serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#arbol{z-index:1}
+#renos{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#nieve{z-index:3;pointer-events:none}
+header,footer{position:fixed;left:0;right:0;z-index:4;padding:0 12px}
+header{top:14px;pointer-events:none}
+h1{font:700 clamp(2.2rem,8vw,4.2rem) 'Mountains of Christmas',cursive;color:var(--oro);text-shadow:0 0 12px #ffb30099,0 3px 0 #8a1324}
+#frase{font-style:italic;font-size:clamp(.95rem,3.5vw,1.2rem);transition:opacity .8s}
+#frase.oculta{opacity:0}
+footer{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.firma{font-family:'Dancing Script',cursive;font-weight:700;letter-spacing:2px;line-height:1.1;font-size:clamp(2.2rem,9vw,3.4rem);color:#fff;text-shadow:0 0 8px var(--rojo),0 0 20px var(--rojo);margin-bottom:8px}
+.controles{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid #ffd66b66;border-radius:40px;background:#04121fd9}
+button{border:0;border-radius:30px;padding:10px 14px;background:var(--rojo);color:#fff;font:600 .9rem system-ui,sans-serif;cursor:pointer;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.2)}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+#volumen{min-width:44px;font:600 .9rem system-ui,sans-serif}
+
+/* Renos */
+.reno{position:absolute;left:-160px;width:110px;animation:volar linear infinite}
+.reno svg{width:100%;overflow:visible;animation:galope .6s ease-in-out infinite alternate}
+.pata{transform-box:fill-box;transform-origin:top;animation:pata .35s ease-in-out infinite alternate}
+.pata.b{animation-delay:-.35s}
+.nariz{fill:#ff2d2d;filter:drop-shadow(0 0 5px #ff2d2d)}
+@keyframes volar{to{transform:translateX(calc(100vw + 320px))}}
+@keyframes galope{to{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes pata{from{transform:rotate(30deg)}to{transform:rotate(-30deg)}}
+@media (prefers-reduced-motion:reduce){#renos{display:none}}
+
+/* Papá Noel y su trineo */
+#parqueo{width:200px;height:72px;margin:0 auto -4px}
+#santa{position:fixed;left:0;top:0;width:200px;height:72px;z-index:2;pointer-events:none}
+#santa svg{width:100%;height:100%;overflow:visible}
+#santa.parqueado .pata{animation:none}
